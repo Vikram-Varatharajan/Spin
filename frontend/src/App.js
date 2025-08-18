@@ -189,11 +189,8 @@ const SpinWheelApp = () => {
     }, 300);
   };
 
-  // Demo mode for testing without API
-  const handleDemoSubmit = () => {
-    if (!validateForm()) return;
-    setCurrentPage('wheel');
-  };
+
+  
 
   if (currentPage === 'form') {
     return (
@@ -306,14 +303,7 @@ const SpinWheelApp = () => {
               )}
             </button>
 
-            {/* Demo Button */}
-            <button
-              type="button"
-              onClick={handleDemoSubmit}
-              className="w-full py-2 px-4 rounded-lg font-medium text-sm transition-all duration-300 bg-gray-100 text-gray-700 hover:bg-gray-200 border border-gray-300"
-            >
-              Try Demo (No API Required)
-            </button>
+           
           </div>
         </div>
       </div>
