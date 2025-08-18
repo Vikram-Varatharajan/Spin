@@ -2,7 +2,7 @@ import React, { useState, useRef, useEffect } from 'react';
 import { ShoppingCart, Gift, Phone, FileText, DollarSign, AlertCircle } from 'lucide-react';
 
 // API configuration
-const API_BASE_URL = process.env.REACT_APP_API_URL || 'https://spin-7.onrender.com/api';
+const API_BASE_URL = 'http://localhost:5000/api';
 
 const SpinWheelApp = () => {
   const [currentPage, setCurrentPage] = useState('form');
@@ -100,7 +100,7 @@ const SpinWheelApp = () => {
       setCurrentPage('wheel');
     } catch (error) {
       console.error('Error storing bill:', error);
-      setApiError(error.message);
+      setApiError(error.message || 'Network error. Please check your connection and try again.');
     } finally {
       setIsSubmitting(false);
     }
@@ -189,6 +189,12 @@ const SpinWheelApp = () => {
     }, 300);
   };
 
+  // Demo mode for testing without API
+  const handleDemoSubmit = () => {
+    if (!validateForm()) return;
+    setCurrentPage('wheel');
+  };
+
   if (currentPage === 'form') {
     return (
       <div className="min-h-screen bg-gradient-to-br from-slate-900 via-blue-900 to-indigo-900 flex items-center justify-center p-4">
@@ -204,7 +210,7 @@ const SpinWheelApp = () => {
 
           {/* API Error Display */}
           {apiError && (
-            <div className="mb-4 sm:mb-6 p-4 bg-red-50 border border-red-200 rounded-xl flex items-start transition-all duration-300 animate-fadeIn">
+            <div className="mb-4 sm:mb-6 p-4 bg-red-50 border border-red-200 rounded-xl flex items-start transition-all duration-300">
               <AlertCircle className="text-red-500 w-5 h-5 mr-2 mt-0.5 flex-shrink-0" />
               <p className="text-red-700 text-sm">{apiError}</p>
             </div>
@@ -246,7 +252,7 @@ const SpinWheelApp = () => {
                 value={formData.billNumber}
                 onChange={handleInputChange}
                 placeholder="Enter bill number (starts with B)"
-                className={`w-full px-4 py-3 sm:py-4 border rounded-xl focus:ring-2 focus:ring-blue-500 focus:border-transparent transition-all duration-200 text-base ${
+                className={`w-full px-4 py-4 border rounded-xl focus:ring-2 focus:ring-blue-500 focus:border-transparent transition-all duration-200 text-base ${
                   formErrors.billNumber ? 'border-red-300 bg-red-50' : 'border-gray-300 hover:border-gray-400'
                 }`}
                 disabled={isSubmitting}
@@ -279,6 +285,7 @@ const SpinWheelApp = () => {
               )}
             </div>
 
+            {/* Main Submit Button */}
             <button
               type="button"
               onClick={handleSubmit}
@@ -297,6 +304,15 @@ const SpinWheelApp = () => {
               ) : (
                 'Continue to Spin Wheel'
               )}
+            </button>
+
+            {/* Demo Button */}
+            <button
+              type="button"
+              onClick={handleDemoSubmit}
+              className="w-full py-2 px-4 rounded-lg font-medium text-sm transition-all duration-300 bg-gray-100 text-gray-700 hover:bg-gray-200 border border-gray-300"
+            >
+              Try Demo (No API Required)
             </button>
           </div>
         </div>
