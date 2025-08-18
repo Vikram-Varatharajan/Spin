@@ -1,46 +1,222 @@
-
 <!DOCTYPE html>
 <html lang="en">
   <head>
     <meta charset="utf-8" />
-    <link rel="icon" href="%PUBLIC_URL%/favicon.ico" />
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🛍️</text></svg>" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta name="theme-color" content="#000000" />
+    <meta name="theme-color" content="#1E3A8A" />
     <script src="https://cdn.tailwindcss.com"></script>
-
     <meta
       name="description"
-      content="Web site created using create-react-app"
+      content="🛍️ Priyam Supermarket - Spin & Win Exciting Prizes! 🎁 Shop with us and get a chance to win amazing rewards."
     />
-    <link rel="apple-touch-icon" href="%PUBLIC_URL%/logo192.png" />
-    <!--
-      manifest.json provides metadata used when your web app is installed on a
-      user's mobile device or desktop. See https://developers.google.com/web/fundamentals/web-app-manifest/
-    -->
-    <link rel="manifest" href="%PUBLIC_URL%/manifest.json" />
-    <!--
-      Notice the use of %PUBLIC_URL% in the tags above.
-      It will be replaced with the URL of the `public` folder during the build.
-      Only files inside the `public` folder can be referenced from the HTML.
-
-      Unlike "/favicon.ico" or "favicon.ico", "%PUBLIC_URL%/favicon.ico" will
-      work correctly both with client-side routing and a non-root public URL.
-      Learn how to configure a non-root public URL by running `npm run build`.
-    -->
-    <title>React App</title>
+    <link rel="apple-touch-icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 192 192'><rect width='192' height='192' fill='%231E3A8A' rx='24'/><text x='96' y='130' text-anchor='middle' font-size='120' fill='white'>🛍️</text></svg>" />
+    
+    <!-- Open Graph Meta Tags -->
+    <meta property="og:title" content="🛍️ Priyam Supermarket - Spin & Win 🎁" />
+    <meta property="og:description" content="Shop with us and spin the wheel to win exciting prizes! 🎊" />
+    <meta property="og:type" content="website" />
+    <meta property="og:image" content="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1200 630'><rect width='1200' height='630' fill='%231E3A8A'/><text x='600' y='350' text-anchor='middle' font-size='200' fill='white'>🛍️</text><text x='600' y='450' text-anchor='middle' font-size='60' fill='white'>Priyam Supermarket</text></svg>" />
+    
+    <!-- Twitter Card Meta Tags -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="🛍️ Priyam Supermarket - Spin & Win 🎁" />
+    <meta name="twitter:description" content="Shop with us and spin the wheel to win exciting prizes! 🎊" />
+    
+    <!-- PWA Manifest -->
+    <link rel="manifest" href="data:application/json,{
+      'name': 'Priyam Supermarket',
+      'short_name': 'Priyam',
+      'description': 'Spin & Win Exciting Prizes',
+      'start_url': '/',
+      'display': 'standalone',
+      'theme_color': '#1E3A8A',
+      'background_color': '#ffffff',
+      'icons': [
+        {
+          'src': 'data:image/svg+xml,<svg xmlns=\'http://www.w3.org/2000/svg\' viewBox=\'0 0 192 192\'><rect width=\'192\' height=\'192\' fill=\'%231E3A8A\' rx=\'24\'/><text x=\'96\' y=\'130\' text-anchor=\'middle\' font-size=\'120\' fill=\'white\'>🛒</text></svg>',
+          'sizes': '192x192',
+          'type': 'image/svg+xml'
+        },
+        {
+          'src': 'data:image/svg+xml,<svg xmlns=\'http://www.w3.org/2000/svg\' viewBox=\'0 0 512 512\'><rect width=\'512\' height=\'512\' fill=\'%231E3A8A\' rx=\'64\'/><text x=\'256\' y=\'350\' text-anchor=\'middle\' font-size=\'320\' fill=\'white\'>🛒</text></svg>',
+          'sizes': '512x512',
+          'type': 'image/svg+xml'
+        }
+      ]
+    }" />
+    
+    <!-- Custom Tailwind Configuration -->
+    <script>
+      tailwind.config = {
+        theme: {
+          extend: {
+            colors: {
+              'priyam-blue': '#1E3A8A',
+              'priyam-green': '#059669',
+              'priyam-red': '#DC2626'
+            },
+            fontFamily: {
+              'brand': ['system-ui', 'sans-serif']
+            },
+            animation: {
+              'bounce-slow': 'bounce 2s infinite',
+              'pulse-slow': 'pulse 3s infinite',
+              'spin-slow': 'spin 3s linear infinite'
+            }
+          }
+        }
+      }
+    </script>
+    
+    <!-- Custom Styles -->
+    <style>
+      @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap');
+      
+      body {
+        font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      }
+      
+      .bg-gradient-priyam {
+        background: linear-gradient(135deg, #0f172a 0%, #1e3a8a 50%, #3730a3 100%);
+      }
+      
+      .shadow-priyam {
+        box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25), 0 0 0 1px rgba(255, 255, 255, 0.1);
+      }
+      
+      .text-gradient {
+        background: linear-gradient(135deg, #3b82f6, #8b5cf6);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        background-clip: text;
+      }
+      
+      /* Smooth scroll behavior */
+      html {
+        scroll-behavior: smooth;
+      }
+      
+      /* Custom scrollbar */
+      ::-webkit-scrollbar {
+        width: 8px;
+      }
+      
+      ::-webkit-scrollbar-track {
+        background: #f1f5f9;
+      }
+      
+      ::-webkit-scrollbar-thumb {
+        background: #cbd5e1;
+        border-radius: 4px;
+      }
+      
+      ::-webkit-scrollbar-thumb:hover {
+        background: #94a3b8;
+      }
+      
+      /* Loading animation */
+      @keyframes shimmer {
+        0% { background-position: -200px 0; }
+        100% { background-position: calc(200px + 100%) 0; }
+      }
+      
+      .shimmer {
+        background: linear-gradient(90deg, #f1f5f9 25%, #e2e8f0 50%, #f1f5f9 75%);
+        background-size: 200px 100%;
+        animation: shimmer 1.5s infinite;
+      }
+    </style>
+    
+    <title>🛍️ Priyam Supermarket - Spin & Win Exciting Prizes! 🎁</title>
   </head>
-  <body>
-    <noscript>You need to enable JavaScript to run this app.</noscript>
-    <div id="root"></div>
+  <body class="bg-gradient-priyam min-h-screen">
+    <noscript>
+      <div style="text-align: center; padding: 50px; font-family: sans-serif; background: linear-gradient(135deg, #0f172a, #1e3a8a); color: white; min-height: 100vh; display: flex; align-items: center; justify-content: center;">
+        <div>
+          <div style="font-size: 4rem; margin-bottom: 1rem;">🛍️</div>
+          <h1 style="font-size: 2rem; margin-bottom: 1rem;">Priyam Supermarket</h1>
+          <p style="font-size: 1.2rem; margin-bottom: 0.5rem;">You need to enable JavaScript to run this app! 🔧</p>
+          <p style="font-size: 1rem; opacity: 0.8;">Enable JavaScript to participate in our Spin & Win game! 🎁</p>
+        </div>
+      </div>
+    </noscript>
+    
+    <!-- Loading Screen -->
+    <div id="loading-screen" class="fixed inset-0 bg-gradient-priyam flex items-center justify-center z-50">
+      <div class="text-center">
+        <div class="animate-spin-slow text-6xl mb-4">🛍️</div>
+        <h1 class="text-2xl font-bold text-white mb-2">🛍️ Priyam Supermarket</h1>
+        <p class="text-blue-200">Loading your shopping experience... 🎁</p>
+        <div class="w-48 h-2 bg-blue-900 rounded-full mt-4 overflow-hidden">
+          <div class="h-full bg-gradient-to-r from-blue-400 to-cyan-400 rounded-full shimmer"></div>
+        </div>
+      </div>
+    </div>
+    
+    <!-- Main App Container -->
+    <div id="root" class="opacity-0 transition-opacity duration-1000"></div>
+    
+    <!-- Loading Script -->
+    <script>
+      // Hide loading screen when React app loads
+      window.addEventListener('load', function() {
+        setTimeout(function() {
+          const loadingScreen = document.getElementById('loading-screen');
+          const root = document.getElementById('root');
+          
+          if (loadingScreen && root) {
+            loadingScreen.style.opacity = '0';
+            root.style.opacity = '1';
+            
+            setTimeout(function() {
+              loadingScreen.style.display = 'none';
+            }, 1000);
+          }
+        }, 1500); // Show loading for at least 1.5 seconds
+      });
+      
+      // Fallback: Hide loading screen after 5 seconds regardless
+      setTimeout(function() {
+        const loadingScreen = document.getElementById('loading-screen');
+        const root = document.getElementById('root');
+        
+        if (loadingScreen && root) {
+          loadingScreen.style.display = 'none';
+          root.style.opacity = '1';
+        }
+      }, 5000);
+    </script>
+    
+    <!-- Service Worker Registration -->
+    <script>
+      if ('serviceWorker' in navigator) {
+        window.addEventListener('load', function() {
+          navigator.serviceWorker.register('/sw.js')
+            .then(function(registration) {
+              console.log('SW registered: ', registration);
+            }, function(registrationError) {
+              console.log('SW registration failed: ', registrationError);
+            });
+        });
+      }
+    </script>
+    
     <!--
-      This HTML file is a template.
-      If you open it directly in the browser, you will see an empty page.
-
-      You can add webfonts, meta tags, or analytics to this file.
-      The build step will place the bundled scripts into the <body> tag.
-
-      To begin the development, run `npm start` or `yarn start`.
-      To create a production bundle, use `npm run build` or `yarn build`.
+      This HTML file is a template for Priyam Supermarket's Spin & Win application.
+      The React application will be injected into the #root div.
+      
+      Features included:
+      - Custom favicon with shopping cart emoji
+      - Branded title and meta descriptions
+      - Progressive Web App (PWA) support
+      - Custom loading screen with store branding
+      - Responsive design optimizations
+      - Custom Tailwind configuration for brand colors
+      - Service Worker support for offline functionality
+      
+      To run the development server: npm start
+      To create a production build: npm run build
     -->
   </body>
 </html>
