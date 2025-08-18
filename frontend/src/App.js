@@ -2,7 +2,7 @@ import React, { useState, useRef, useEffect } from 'react';
 import { ShoppingCart, Gift, Phone, FileText, DollarSign, AlertCircle } from 'lucide-react';
 
 // API configuration
-const API_BASE_URL = 'http://localhost:5000/api';
+const API_BASE_URL = "https://spin-deploy-backedn.onrender.com/api";
 
 const SpinWheelApp = () => {
   const [currentPage, setCurrentPage] = useState('form');
